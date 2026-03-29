@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4.3%; /* #0B0B0B */
+    --foreground: 0 0% 100%; /* #FFFFFF */
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 28 100% 53.3%; /* Exact Logo Orange #FF7F11 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%; /* #B3B3B3 */
+
+    --accent: 28 100% 53.3%; /* Exact Logo Orange #FF7F11 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 28 100% 53.3%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 28 100% 53.3%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 28 100% 53.3%;
+
+    /* Custom tokens */
+    --industrial-orange: 28 100% 53.3%; /* #FF7F11 */
+    --industrial-dark: 0 0% 4.3%; /* #0B0B0B */
+    --industrial-grey: 0 0% 70%; /* #B3B3B3 */
+    --glow-orange: 0 0 20px hsl(28 100% 53.3% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-montserrat antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient-orange {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#FF7F11] to-[#FFA75B];
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 20px hsl(28 100% 53.3% / 0.4), 0 0 60px hsl(28 100% 53.3% / 0.1);
+  }
+
+  .glow-orange-subtle {
+    box-shadow: 0 0 10px hsl(28 100% 53.3% / 0.2);
+  }
+
+  .border-glow-orange {
+    @apply border border-primary/0 transition-all duration-500;
+  }
+
+  .border-glow-orange:hover {
+    @apply border-primary;
+    box-shadow: 0 0 15px hsl(28 100% 53.3% / 0.3);
+  }
+
+  .parallax-slow {
+    transform: translateZ(-1px) scale(2);
+  }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mobile bottom nav glass */
+  .mobile-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
